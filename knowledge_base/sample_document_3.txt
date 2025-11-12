@@ -1,0 +1,27 @@
+Django and Django REST Framework
+
+Django is a high-level Python web framework that encourages rapid development and clean, pragmatic design. Built by experienced developers, Django takes care of much of the hassle of web development, so you can focus on writing your app without needing to reinvent the wheel.
+
+Key features of Django include:
+- Object-Relational Mapping (ORM): Django provides a powerful ORM that allows you to interact with your database using Python code instead of SQL
+- Admin Interface: Django comes with a built-in admin interface that makes it easy to manage your application's data
+- URL Routing: Flexible URL routing system that allows you to map URLs to views
+- Template System: A powerful template engine for generating HTML dynamically
+- Security: Built-in protection against common security threats like SQL injection, cross-site scripting, and CSRF attacks
+
+Django REST Framework (DRF) is a powerful and flexible toolkit for building Web APIs in Django. It provides:
+- Serializers: Convert complex data types to and from Python native datatypes
+- ViewSets and Views: Classes that handle HTTP requests and responses
+- Authentication and Permissions: Built-in support for various authentication methods
+- Browsable API: Automatically generates a web interface for your API
+- Pagination: Built-in pagination support for large datasets
+
+Common use cases for Django and DRF include:
+- Building RESTful APIs for mobile and web applications
+- Creating content management systems
+- Developing e-commerce platforms
+- Building social media platforms
+- Creating data-driven web applications
+
+Django follows the Model-View-Template (MVT) architectural pattern, which is similar to MVC but adapted for Django's specific implementation.
+
