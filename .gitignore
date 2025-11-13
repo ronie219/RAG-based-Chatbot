@@ -61,4 +61,6 @@ models/
 # Environment
 .env
 .env.local
+.env.*.local
+!.env.example
 

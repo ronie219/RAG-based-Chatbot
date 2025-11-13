@@ -6,6 +6,10 @@ import streamlit as st
 import requests
 import os
 from typing import List, Dict
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
 
 # Configuration
 API_BASE_URL = os.environ.get('API_BASE_URL', 'http://localhost:8000')

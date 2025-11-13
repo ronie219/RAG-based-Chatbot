@@ -34,7 +34,7 @@ class VectorStoreService:
     """Service for managing vector store operations."""
     
     def __init__(self, knowledge_base_path: Optional[str] = None, 
-                 embeddings_model: str = "sentence-transformers/all-MiniLM-L6-v2",
+                 embeddings_model: Optional[str] = None,
                  vector_store_path: Optional[str] = None):
         """
         Initialize the vector store service.
@@ -44,13 +44,18 @@ class VectorStoreService:
             embeddings_model: HuggingFace model name for embeddings
             vector_store_path: Path to save/load the vector store
         """
-        self.knowledge_base_path = knowledge_base_path or os.path.join(
-            Path(__file__).resolve().parent.parent.parent, 'knowledge_base'
+        self.knowledge_base_path = knowledge_base_path or os.environ.get(
+            'KNOWLEDGE_BASE_PATH',
+            os.path.join(Path(__file__).resolve().parent.parent.parent, 'knowledge_base')
         )
-        self.vector_store_path = vector_store_path or os.path.join(
-            Path(__file__).resolve().parent.parent.parent, 'vector_store'
+        self.vector_store_path = vector_store_path or os.environ.get(
+            'VECTOR_STORE_PATH',
+            os.path.join(Path(__file__).resolve().parent.parent.parent, 'vector_store')
         )
-        self.embeddings_model = embeddings_model
+        self.embeddings_model = embeddings_model or os.environ.get(
+            'EMBEDDINGS_MODEL',
+            'sentence-transformers/all-MiniLM-L6-v2'
+        )
         self.embeddings = None
         self.vector_store = None
         self._initialize_embeddings()

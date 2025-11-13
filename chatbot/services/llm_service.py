@@ -31,7 +31,8 @@ class LLMService:
             'LLM_MODEL_NAME',
             'gpt2'  # Using GPT-2 as default for faster loading, can be changed to gpt-neo-1.3B or gpt-j-6B
         )
-        self.device = device or ('cuda' if torch.cuda.is_available() else 'cpu')
+        device_env = os.environ.get('DEVICE', None)
+        self.device = device or device_env or ('cuda' if torch.cuda.is_available() else 'cpu')
         self.tokenizer = None
         self.model = None
         self.generator = None

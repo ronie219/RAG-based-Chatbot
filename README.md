@@ -42,11 +42,36 @@ A comprehensive Retrieval-Augmented Generation (RAG) chatbot system that combine
 
 ## Prerequisites
 
+### Option 1: Local Development
 - Python 3.9 or higher
 - pip (Python package manager)
 - Virtual environment (recommended)
 
-## Installation
+### Option 2: Docker (Recommended)
+- Docker (version 20.10 or higher)
+- Docker Compose (version 2.0 or higher)
+- At least 4GB of available RAM
+- 10GB of free disk space
+
+## Quick Start with Docker
+
+1. **Create environment file:**
+   ```bash
+   cp .env.example .env
+   ```
+
+2. **Start services:**
+   ```bash
+   docker-compose up --build
+   ```
+
+3. **Access the application:**
+   - Frontend: http://localhost:8501
+   - Backend API: http://localhost:8000
+
+For detailed Docker instructions, see [DOCKER.md](DOCKER.md).
+
+## Installation (Local Development)
 
 1. **Clone or navigate to the project directory**
 
@@ -77,7 +102,34 @@ A comprehensive Retrieval-Augmented Generation (RAG) chatbot system that combine
    - Sample documents are already included
    - The vector store will be automatically created on first run
 
+## Docker Deployment
+
+The project includes complete Docker support with separate containers for backend and frontend.
+
+### Quick Docker Start
+
+```bash
+# Copy environment file
+cp .env.example .env
+
+# Start all services
+docker-compose up --build
+
+# Or for production
+docker-compose -f docker-compose.prod.yml up -d
+```
+
+See [DOCKER.md](DOCKER.md) for comprehensive Docker documentation.
+
 ## Configuration
+
+### Environment Variables
+
+All configuration is managed through the `.env` file. Copy `.env.example` to `.env` and customize:
+
+```bash
+cp .env.example .env
+```
 
 ### Environment Variables (Optional)
 
@@ -177,6 +229,12 @@ Send a chat message and receive a response.
 ├── streamlit_app.py     # Streamlit frontend
 ├── manage.py            # Django management script
 ├── requirements.txt     # Python dependencies
+├── Dockerfile.backend   # Backend Docker image
+├── Dockerfile.frontend  # Frontend Docker image
+├── docker-compose.yml   # Docker Compose configuration
+├── .env.example         # Environment variables template
+├── .env                 # Environment variables (create from .env.example)
+├── DOCKER.md           # Docker documentation
 └── README.md           # This file
 ```
 
